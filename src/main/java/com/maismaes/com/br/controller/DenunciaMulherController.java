@@ -1,6 +1,7 @@
 package com.maismaes.com.br.controller;
 
 import com.maismaes.com.br.dto.request.AtualizarStatusDenunciaMulherDTO;
+import com.maismaes.com.br.dto.request.CriarDenunciaMulherRequestDTO;
 import com.maismaes.com.br.dto.response.DenunciaMulherResponseDTO;
 import com.maismaes.com.br.entities.Perfil;
 import com.maismaes.com.br.entities.Role;
@@ -26,16 +27,17 @@ public class DenunciaMulherController {
   private final DenunciaMulherService denunciaMulherService;
 
   @PostMapping("/criar")
-  @Operation(summary = "Criar denúncia", description = "Cria uma nova denúncia para a mulher logada. Todos os dados são extraídos do perfil do usuário.")
+  @Operation(summary = "Criar denúncia", description = "Cria uma nova denúncia para a mulher logada com endereço opcional.")
   public ResponseEntity<DenunciaMulherResponseDTO> criarDenuncia(
-      @AuthenticationPrincipal Perfil perfilLogado) {
+      @AuthenticationPrincipal Perfil perfilLogado,
+      @Valid @RequestBody CriarDenunciaMulherRequestDTO request) {
     log.info("[DenunciaMulherController] criarDenuncia - Recebendo requisição de criação de denúncia");
 
     if (perfilLogado == null) {
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
     }
 
-    DenunciaMulherResponseDTO resposta = denunciaMulherService.criarDenuncia(perfilLogado);
+    DenunciaMulherResponseDTO resposta = denunciaMulherService.criarDenuncia(perfilLogado, request);
 
     return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
   }

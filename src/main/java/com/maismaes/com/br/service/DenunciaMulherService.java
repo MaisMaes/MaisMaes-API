@@ -5,6 +5,7 @@ import com.maismaes.com.br.dto.response.DenunciaMulherResponseDTO;
 import com.maismaes.com.br.entities.Perfil;
 import com.maismaes.com.br.entities.Usuario;
 import com.maismaes.com.br.entities.denuncia.DenunciaMulher;
+import com.maismaes.com.br.entities.denuncia.EnderecoEmbedded;
 import com.maismaes.com.br.entities.denuncia.StatusDenunciaMulher;
 import com.maismaes.com.br.repository.DenunciaMulherRepository;
 import jakarta.transaction.Transactional;
@@ -25,22 +26,37 @@ public class DenunciaMulherService {
   private final DenunciaMulherRepository denunciaMulherRepository;
 
   @Transactional
-  public DenunciaMulherResponseDTO criarDenuncia(Perfil perfilLogado) {
+  public DenunciaMulherResponseDTO criarDenuncia(
+      Perfil perfilLogado, CriarDenunciaMulherRequestDTO request) {
     log.info(
         "[DenunciaMulherService] criarDenuncia - Iniciando criação de denúncia para usuário: {}",
         perfilLogado.getUsuario().getId());
 
     Usuario usuario = perfilLogado.getUsuario();
 
+    EnderecoEmbedded endereco = null;
+    if (request.endereco() != null) {
+      endereco =
+          EnderecoEmbedded.builder()
+              .estado(request.endereco().estado())
+              .bairro(request.endereco().bairro())
+              .rua(request.endereco().rua())
+              .cep(request.endereco().cep())
+              .numero(request.endereco().numero())
+              .enderecoFormatado(request.endereco().enderecoFormatado())
+              .latitude(request.endereco().latitude())
+              .longitude(request.endereco().longitude())
+              .build();
+    }
+
     DenunciaMulher denuncia =
         DenunciaMulher.builder()
             .usuario(usuario)
             .nomeUsuario(usuario.getNome())
             .email(usuario.getEmail())
-            .endereco("")
+            .endereco(endereco)
             .contato(usuario.getTelefone())
             .status(StatusDenunciaMulher.ABERTA)
-            .descricao("")
             .build();
 
     DenunciaMulher denunciaSalva = denunciaMulherRepository.save(denuncia);

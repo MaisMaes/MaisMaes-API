@@ -34,8 +34,9 @@ public class DenunciaMulher {
   @Column(nullable = false)
   private String email;
 
-  @Column(nullable = false)
-  private String endereco;
+  @Column(columnDefinition = "LONGTEXT")
+  @Convert(converter = EnderecoEmbeddedConverter.class)
+  private EnderecoEmbedded endereco;
 
   @Column(nullable = false)
   private String contato;
@@ -43,9 +44,6 @@ public class DenunciaMulher {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private StatusDenunciaMulher status = StatusDenunciaMulher.ABERTA;
-
-  @Column(columnDefinition = "TEXT")
-  private String descricao;
 
   @CreationTimestamp
   @Column(name = "data_denuncia", nullable = false, updatable = false)
