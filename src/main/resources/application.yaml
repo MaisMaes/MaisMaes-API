@@ -8,10 +8,25 @@ spring:
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:default}
 
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        # Tempo máximo que o envio espera o Kafka responder antes de falhar (padrão do Kafka: 60s).
+        # Evita que o upload de áudio fique travado quando o Kafka está fora do ar.
+        max.block.ms: ${KAFKA_MAX_BLOCK_MS:10000}
+
   servlet:
     multipart:
       max-file-size: 10MB
       max-request-size: 10MB
+
+  cloudinary:
+    cloud-name: "XXXX"
+    api-key: "XXXX"
+    api-secret: "XXXXX"
 
   datasource:
     url: jdbc:mysql://localhost:3306/maismaes_db
@@ -22,7 +37,6 @@ spring:
   data:
     mongodb:
       uri: ${MONGODB_URI:mongodb://chatuser:chatpass@localhost:27017/chatdb?authSource=admin}
-
 
   jpa:
     hibernate:
@@ -48,6 +62,10 @@ admin:
 
 denuncia:
   limiar-notificacao: ${DENUNCIA_LIMIAR_NOTIFICACAO:1}
+
+audio-denuncia:
+  kafka:
+    topico: ${AUDIO_DENUNCIA_TOPICO:topico-audios-denuncia}
 
 logging:
   level:
