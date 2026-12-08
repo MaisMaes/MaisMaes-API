@@ -9,10 +9,14 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:default}
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        # Tempo máximo que o envio espera o Kafka responder antes de falhar (padrão do Kafka: 60s).
+        # Evita que o upload de áudio fique travado quando o Kafka está fora do ar.
+        max.block.ms: ${KAFKA_MAX_BLOCK_MS:10000}
 
   servlet:
     multipart:
@@ -58,6 +62,10 @@ admin:
 
 denuncia:
   limiar-notificacao: ${DENUNCIA_LIMIAR_NOTIFICACAO:1}
+
+audio-denuncia:
+  kafka:
+    topico: ${AUDIO_DENUNCIA_TOPICO:topico-audios-denuncia}
 
 logging:
   level:

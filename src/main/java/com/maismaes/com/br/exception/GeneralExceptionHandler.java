@@ -64,4 +64,16 @@ public class GeneralExceptionHandler {
       VerificarUnicidadeException e) {
     return ResponseEntity.status(HttpStatus.CONFLICT).body(montaMensagemErro(e.getMessage()));
   }
+
+  @ExceptionHandler(RecursoNaoEncontradoException.class)
+  public ResponseEntity<HashMap<String, String>> handleRecursoNaoEncontradoException(
+      RecursoNaoEncontradoException e) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(montaMensagemErro(e.getMessage()));
+  }
+
+  @ExceptionHandler(AcessoNegadoException.class)
+  public ResponseEntity<HashMap<String, String>> handleAcessoNegadoException(
+      AcessoNegadoException e) {
+    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(montaMensagemErro(e.getMessage()));
+  }
 }
